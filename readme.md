@@ -4,6 +4,12 @@ A server-rendered CRUD (Create, Read, Update, Delete) application built with **N
 
 > 🚀 Built as part of my **#100DaysOfCode** challenge (Day 30).
 
+## Project History
+
+This repository was forked from [ViditzPandey/nodejs-mysql-crud-app](https://github.com/ViditzPandey/nodejs-mysql-crud-app) on December 16, 2026. The original project ran directly on Node.js and MySQL; Docker and Docker Compose support were added to this fork on the same day.
+
+Both workflows are documented below: the original local setup and the newer containerized setup.
+
 ---
 
 ## ✨ Features
@@ -31,6 +37,10 @@ A server-rendered CRUD (Create, Read, Update, Delete) application built with **N
 - MySQL
 - mysql2
 
+### Containerization
+- Docker
+- Docker Compose
+
 ### Frontend
 - EJS
 - HTML
@@ -57,17 +67,25 @@ A server-rendered CRUD (Create, Read, Update, Delete) application built with **N
 ├── schema.sql
 ├── index.js
 ├── package.json
-└── README.md
+├── Dockerfile
+├── compose.yaml
+├── .dockerignore
+├── .env.example
+└── readme.md
 ```
 
 ---
 
 ## ⚙️ Installation
 
+### Before Docker: Run locally
+
+Use this workflow to run Node.js and MySQL directly on your machine.
+
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/nodejs-mysql-crud-app.git
+git clone https://github.com/Hayaaghawani/nodejs-mysql-crud-app.git
 ```
 
 ### 2. Navigate to the project
@@ -96,8 +114,8 @@ Then execute your `schema.sql` file.
 
 ### 5. Configure database credentials
 
-Copy `.env.example` to `.env` and set `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and
-`DB_NAME` to your MySQL connection details.
+Copy `.env.example` to `.env`. For a local MySQL server, set `DB_HOST=localhost`
+and configure `DB_USER`, `DB_PASSWORD`, and `DB_NAME` to match your database.
 
 ### 6. Start the server
 
@@ -116,6 +134,33 @@ Open your browser and visit:
 ```
 http://localhost:3000
 ```
+
+### After Docker: Run with Docker Compose
+
+Docker support was added to this fork on December 16, 2026. This workflow starts
+the app and MySQL together; the database schema is loaded automatically when
+the MySQL data volume is first created.
+
+1. Install Docker with Docker Compose.
+2. Copy `.env.example` to `.env`.
+3. Set `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `MYSQL_ROOT_PASSWORD` in `.env`.
+   Use `DB_NAME=instagram` to match the local setup above. Compose sets
+   `DB_HOST=db` for the application.
+4. Build and start the services:
+
+```bash
+docker compose up --build -d
+```
+
+Open [http://localhost:3000](http://localhost:3000). To stop the services while
+keeping the database data, run:
+
+```bash
+docker compose down
+```
+
+The database is stored in a named Docker volume. To also remove that data when
+stopping the services, run `docker compose down -v`.
 
 ---
 
