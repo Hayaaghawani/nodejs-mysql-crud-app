@@ -94,28 +94,18 @@ Then execute your `schema.sql` file.
 
 ---
 
-### 5. Update database credentials
+### 5. Configure database credentials
 
-Modify the connection settings in `index.js`.
-
-```javascript
-const connection = mysql.createConnection({
-    host: "localhost",
-    user: "your_username",
-    password: "your_password",
-    database: "instagram"
-});
-```
-
----
+Copy `.env.example` to `.env` and set `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and
+`DB_NAME` to your MySQL connection details.
 
 ### 6. Start the server
 
 ```bash
-node index.js
+npm start
 ```
 
-or
+Or run it with nodemon:
 
 ```bash
 nodemon index.js

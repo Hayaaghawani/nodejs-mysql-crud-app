@@ -5,6 +5,7 @@ const path = require("path");
 const methodOverride = require("method-override");
 const { v4: uuidv4 } = require("uuid");
 const { constrainedMemory } = require("process");
+require("dotenv").config();
 
 const app = express();
 
@@ -24,10 +25,10 @@ let createRandomUser = () => {
 }
 
 const connection = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    database: 'instagram',
-    password: 'j@i95#p@ndey74'
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD
 });
 // let q = "INSERT INTO user (id ,username,email,password) VALUES ?";
 // let data = [];
